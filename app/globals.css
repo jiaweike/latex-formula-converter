@@ -30,7 +30,8 @@ a {
 
 button,
 textarea,
-select {
+select,
+input {
   font: inherit;
 }
 
@@ -83,6 +84,7 @@ body {
 
 .mode-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   padding: 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
@@ -154,6 +156,32 @@ textarea.output-text {
   background: rgba(255, 255, 255, 0.04);
   border-color: var(--border);
   color: var(--text);
+}
+
+.button:disabled,
+.ghost-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.upload-shell {
+  margin-top: 8px;
+}
+
+.upload-dropzone {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px dashed var(--border);
+  background: rgba(3, 8, 20, 0.72);
+  color: var(--text);
+}
+
+.upload-input {
+  width: 100%;
+  color: var(--muted);
 }
 
 .status-line {

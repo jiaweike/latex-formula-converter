@@ -1,3 +1,5 @@
+import { embedLatexInPng } from "@/lib/conversion/formula-source";
+
 function waitForImage(url: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
@@ -17,7 +19,7 @@ export function downloadSvg(svg: string, filename: string) {
   URL.revokeObjectURL(url);
 }
 
-export async function svgToPngBlob(svg: string, scale = 2) {
+export async function svgToPngBlob(svg: string, latex: string, scale = 2) {
   const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
   const url = URL.createObjectURL(blob);
 
@@ -45,7 +47,9 @@ export async function svgToPngBlob(svg: string, scale = 2) {
       throw new Error("PNG 导出失败，请改用 SVG 下载。");
     }
 
-    return pngBlob;
+    const bytes = new Uint8Array(await pngBlob.arrayBuffer());
+    const annotatedBytes = embedLatexInPng(bytes, latex);
+    return new Blob([annotatedBytes], { type: "image/png" });
   } finally {
     URL.revokeObjectURL(url);
   }

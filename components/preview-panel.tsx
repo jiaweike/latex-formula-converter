@@ -10,7 +10,9 @@ export function PreviewPanel({ error, result, status }: PreviewPanelProps) {
   return (
     <section className="panel">
       <h2>实时预览</h2>
-      <p className="caption">预览由 SVG 结果驱动，导出的 PNG 会基于同一份 SVG 栅格化生成。</p>
+      <p className="caption">
+        预览由 SVG 结果驱动；从 SVG / PNG 反向提取到 LaTeX 后，也会在这里重新生成标准化预览。
+      </p>
 
       <div className="preview-surface">
         {result ? (
@@ -23,7 +25,7 @@ export function PreviewPanel({ error, result, status }: PreviewPanelProps) {
           <div className="preview-placeholder">
             {status === "loading"
               ? "正在生成 SVG 预览…"
-              : "输入一个公式后，这里会显示可导出的矢量预览。"}
+              : "输入公式、粘贴 SVG，或上传 PNG 后，这里会显示可导出的矢量预览。"}
           </div>
         )}
       </div>

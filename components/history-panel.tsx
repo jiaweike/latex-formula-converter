@@ -5,11 +5,18 @@ type HistoryPanelProps = {
   onLoad: (entry: HistoryEntry) => void;
 };
 
+const MODE_LABELS = {
+  latex: "LaTeX",
+  mathml: "MathML",
+  svg: "SVG",
+  png: "PNG",
+} as const;
+
 export function HistoryPanel({ entries, onLoad }: HistoryPanelProps) {
   return (
     <section className="panel">
       <h2>本地历史记录</h2>
-      <p className="caption">保留最近 10 条成功转换记录，刷新页面后仍可继续使用。</p>
+      <p className="caption">保留最近 10 条成功转换记录；PNG 上传文件默认不写入历史，避免本地存储膨胀。</p>
 
       <div className="history-list">
         {entries.length === 0 ? (
@@ -19,7 +26,7 @@ export function HistoryPanel({ entries, onLoad }: HistoryPanelProps) {
             <article className="history-item" key={entry.id}>
               <div className="history-actions">
                 <span className="small-text">
-                  {entry.mode === "latex" ? "LaTeX" : "MathML"} · {new Date(entry.createdAt).toLocaleString()}
+                  {MODE_LABELS[entry.mode]} · {new Date(entry.createdAt).toLocaleString()}
                 </span>
                 <button className="history-button" onClick={() => onLoad(entry)} type="button">
                   重新加载
